@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Football Scoreboard</title>
+		<link rel="stylesheet" href="css/main.css" />
+	</head>
+	<body>
+		<header>
+			<h1>Live Football Scoreboard</h1>
+			<div class="controls">
+				<button id="resetBtn">Reset Games</button>
+				<div class="status">
+					<div class="connection-indicator">
+						<span id="connectionDot">🟡</span>
+						<span id="connectionStatus">Connecting...</span>
+					</div>
+					<span id="lastUpdate">Last updated:Never</span>
+				</div>
+				<div class="user-info" id="userInfo" style="display: none">
+					<span id="userDisplayName"></span>
+					<button onclick="logout()">Logout</button>
+				</div>
+				<div class="login-prompt" id="loginprompt">
+					<a href="./login.html" id="sign">Sign In</a>
+				</div>
+			</div>
+		</header>
+		<main>
+			<div id="scoreboard" class="scoreboard">
+				<!-- Game cards will be generated here -->
+			</div>
+		</main>
+
+	  <script type="text/javascript" src="index.js"></script>
+	    <script src="script.js"></script>
+	</body>
+</html>

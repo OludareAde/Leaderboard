@@ -1,0 +1,325 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    color: #333333;
+    min-height: 100vh;
+    transition: background-color 0.3s ease;
+}
+
+body.disconnected {
+    background-color: #fef2f2;
+}
+
+header {
+    background-color: #ffffff;
+    padding: 1rem 2rem;
+    border-bottom: 3px solid #2563eb;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    transition: all 0.3s ease;
+}
+
+header.disconnected {
+    background-color: #fef2f2;
+    border-bottom-color: #ef4444;
+}
+
+h1 {
+    color: #2563eb;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+#resetBtn {
+    background-color: #ff4444;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+#resetBtn:hover {
+    background-color: #cc3333;
+}
+
+.status {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-size: 0.9rem;
+}
+
+.connection-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#connectionDot {
+    font-size: 1.2rem;
+    animation: pulse 2s infinite;
+}
+
+#connectionDot.connected {
+    animation: none;
+}
+
+#connectionStatus {
+    color: #f59e0b;
+    font-weight: bold;
+}
+
+#connectionStatus.connected {
+    color: #10b981;
+}
+
+#connectionStatus.disconnected {
+    color: #ef4444;
+}
+
+#lastUpdate {
+    color: #6b7280;
+    font-size: 0.8rem;
+}
+
+main {
+    padding: 2rem;
+}
+
+.scoreboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.game-card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 0.75rem;
+    border: 2px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.game-card:hover {
+    border-color: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.2);
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.card-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.game-status {
+    background-color: #10b981;
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+.game-status.final {
+    background-color: #ef4444;
+    color: white;
+}
+
+.game-status.halftime {
+    background-color: #f59e0b;
+    color: white;
+}
+
+.update-indicator {
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+}
+
+.teams {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.team {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+
+.team-name {
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 0.4rem;
+    color: #1f2937;
+}
+
+.team-score {
+    font-size: 1.75rem;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.vs {
+    font-size: 1.5rem;
+    color: #6b7280;
+    margin: 0 1rem;
+}
+
+.game-time {
+    text-align: center;
+    padding: 0.4rem;
+    background-color: #f9fafb;
+    border-radius: 5px;
+    border: 1px solid #e5e7eb;
+}
+
+.clock {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #2563eb;
+    font-family: 'Courier New', monospace;
+}
+
+.quarter {
+    font-size: 0.8rem;
+    color: #6b7280;
+    margin-top: 0.25rem;
+}
+
+.last-action {
+    text-align: center;
+    padding: 0.4rem;
+    margin-top: 0.4rem;
+    font-size: 0.85rem;
+    color: #6b7280;
+    font-style: italic;
+    border-radius: 5px;
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+}
+
+.last-action.recent {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+    border-color: #3b82f6;
+    font-weight: 500;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.loading {
+    text-align: center;
+    color: #6b7280;
+    font-size: 1.2rem;
+    margin-top: 2rem;
+}
+
+.error {
+    background-color: #ef4444;
+    color: white;
+    padding: 1rem;
+    border-radius: 5px;
+    margin: 1rem 0;
+    text-align: center;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9em;
+    color: #333;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.5rem;
+    border-radius: 5px;
+}
+
+.user-info button {
+    margin-left: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.login-prompt {
+    margin-left: 1rem;
+}
+
+.login-prompt a {
+    padding: 0.5rem 1rem;
+    background: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.chat-section {
+    position: sticky;
+    top: 2rem;
+}
+
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+    color: #666;
+}
+
+.error {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+    color: #dc3545;
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    border-radius: 5px;
+    margin: 1rem;
+}

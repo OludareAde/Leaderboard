@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Details - Football Scoreboard</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/game-styles.css">
+    <link rel="stylesheet" href="css/chat-styles.css">    
+</head>
+<body>
+    <header>
+        <div class="nav-header">
+            <a href="./index2.html" class="back-btn">Back to Scoreboard</a>
+            <h1 id="gameTitle">Game Details</h1>
+            <div class="user-info" id="userinfo" style="display: none;">
+                <span id="userDisplayName"></span>
+                <button onclick="logout()">logout</button>
+            </div>
+        </div>
+        <div class="controls">
+            <div class="status">
+                <div class="connection-indicator">
+                    <span id="connectionDot">🟡</span>
+                    <span id="connectionStatus">Connecting...</span>
+                </div>
+                <span id="lastUpdate">Last updated: Never</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="game-layout">
+            <div id="gameDetails" class="game-details">
+                       <!-- Game details will be dynamically generated here -->
+            </div>
+        </div>
+
+        <div class="chat-section">
+            <div class="chat-header">
+                <h3>Game Chat</h3>
+            </div>
+        </div>
+        <div id="chatContent">
+            <!-- Chat content will be loaded here -->
+        </div>
+    </main>
+    
+    <script src="./gamedetail.js"  type="text/javascript"></script>
+    <script src="./game-details.js"  type="text/javascript"></script>
+</body>
+</html>
